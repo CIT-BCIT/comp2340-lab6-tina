@@ -160,3 +160,43 @@ body {
         transform: rotate(360deg);
     }
 }
+/* === Feature 1: Stars + Flicker Animation === */
+
+.star {
+    /* tiny white dots */
+    width: 4px;
+    height: 4px;
+    background-color: var(--white);
+    border-radius: 50%;
+
+    /* placed by JavaScript */
+    position: absolute;
+
+    /* start slightly dim */
+    opacity: 0.3;
+
+    /* flicker forever */
+    animation-name: flicker;
+    animation-duration: 2.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+/* Flicker animation using opacity */
+@keyframes flicker {
+    0% {
+        opacity: 0.1;
+    }
+    25% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 0.4;
+    }
+    100% {
+        opacity: 0.2;
+    }
+}
